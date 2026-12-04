@@ -1,12 +1,12 @@
 :root {
   color-scheme: dark;
-  --background: #10131e;
-  --ink: #f1f2f8;
-  --muted: #b9c0d3;
-  --rule: #30364b;
-  --accent: #a7b7ff;
-  --accent-hover: #c5d0ff;
-  --lime: #e0f980;
+  --background: #1b1019;
+  --ink: #fff3f7;
+  --muted: #d0b4c4;
+  --rule: #483043;
+  --accent: #f4a8ca;
+  --accent-hover: #ffcee1;
+  --signal: #ffd3bd;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
@@ -35,7 +35,7 @@ a {
 }
 
 ::selection {
-  background: var(--lime);
+  background: var(--accent);
   color: var(--background);
 }
 
@@ -80,7 +80,7 @@ a {
   aspect-ratio: 1;
   place-items: center;
   border-radius: 0.5rem;
-  background: #25366f;
+  background: #583047;
   color: var(--accent-hover);
 }
 
@@ -101,8 +101,8 @@ a {
   width: 0.52rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--lime);
-  box-shadow: 0 0 0 3px #e0f98026;
+  background: var(--signal);
+  box-shadow: 0 0 0 3px #ffd3bd26;
   content: "";
 }
 
@@ -211,16 +211,16 @@ h1 em {
   margin: 0;
   overflow: hidden;
   padding: clamp(1rem, 2.2vw, 1.85rem);
-  border: 1px solid #354777;
+  border: 1px solid #734760;
   border-radius: 0.8rem;
-  background-color: #141d40;
+  background-color: #32192b;
   background-image:
-    linear-gradient(#b9c7ff17 1px, transparent 1px),
-    linear-gradient(90deg, #b9c7ff17 1px, transparent 1px),
-    radial-gradient(ellipse at 48% 42%, #293c78, #141d40 80%);
+    linear-gradient(#f4a8ca1a 1px, transparent 1px),
+    linear-gradient(90deg, #f4a8ca1a 1px, transparent 1px),
+    radial-gradient(ellipse at 48% 42%, #65324e, transparent 80%);
   background-position: center;
   background-size: 2rem 2rem, 2rem 2rem, 100% 100%;
-  color: #e1e7ff;
+  color: #ffe3ee;
 }
 
 .signal-art {
@@ -241,18 +241,18 @@ h1 em {
 
 .plate-index {
   padding: 0.26rem 0.5rem;
-  border: 1px solid #bdcaff72;
+  border: 1px solid #f4a8ca72;
   border-radius: 0.2rem;
 }
 
 .plate-footer {
   grid-row: 3;
   padding-top: 0.65rem;
-  border-top: 1px solid #bdcaff60;
+  border-top: 1px solid #f4a8ca60;
 }
 
 .plate-footer svg {
-  color: var(--lime);
+  color: var(--signal);
 }
 
 .signal-beacon {
