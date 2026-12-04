@@ -161,16 +161,18 @@ h1 em {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.4rem;
-  min-height: 3.25rem;
-  padding: 0.75rem 1rem 0.75rem 1.15rem;
-  border-radius: 0.4rem;
-  background: var(--accent);
+  gap: 1.1rem;
+  min-height: 3.5rem;
+  padding: 0.625rem 0.75rem 0.625rem 1.15rem;
+  border: 1px solid var(--accent-hover);
+  border-radius: 0.75rem;
+  background: #ffb8d8;
+  box-shadow: 0 4px 0 #963f6b;
   color: var(--background);
   cursor: pointer;
   font-weight: 700;
   list-style: none;
-  transition: background-color 180ms ease;
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .greeting summary::-webkit-details-marker {
@@ -178,12 +180,24 @@ h1 em {
 }
 
 .greeting summary svg {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  padding: 0.375rem;
+  border-radius: 50%;
+  background: #492238;
+  color: var(--ink);
   transition: transform 180ms ease;
 }
 
 .greeting summary:hover,
 .greeting[open] summary {
   background: var(--accent-hover);
+}
+
+.greeting summary:active {
+  box-shadow: 0 1px 0 #963f6b;
+  transform: translateY(3px);
 }
 
 .greeting summary:hover svg {
@@ -313,5 +327,10 @@ h1 em {
   .greeting summary svg,
   .signal-beacon {
     transition: none;
+  }
+
+  .greeting summary:active,
+  .greeting:not([open]) summary:hover svg {
+    transform: none;
   }
 }
