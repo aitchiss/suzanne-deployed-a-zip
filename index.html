@@ -1,19 +1,98 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Home</title>
-    <link data-testid="hello" rel="stylesheet" type="text/css" href="style.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b1019" />
+    <title>Hello, world! — A small web experiment for fun</title>
+    <link data-testid="hello" rel="stylesheet" href="style.css" />
   </head>
-  <body>
-    <div class="container">
-      <div class="header">
-        <h2>Home Page</h2>
+  <body id="top">
+    <header class="site-header page-shell">
+      <a class="wordmark" href="./">
+        <span class="wordmark-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+            <path d="M12 1.5 14.8 9.2 22.5 12 14.8 14.8 12 22.5 9.2 14.8 1.5 12 9.2 9.2Z" />
+          </svg>
+        </span>
+        <span>hello<span class="wordmark-dot">.</span>world</span>
+      </a>
+      <span class="site-status microtype">Signal online</span>
+    </header>
+
+    <main class="hero page-shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow microtype">A small web experiment</p>
+        <h1 id="hero-title">Hello, <em>world.</em></h1>
+        <p class="intro">Every website starts somewhere. This one starts with a little hello from our corner of the internet.</p>
+
+        <details class="greeting">
+          <summary>
+            click to say hello
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5" />
+            </svg>
+          </summary>
+          <p class="greeting-reply">Hello right back! Glad you’re here.</p>
+        </details>
       </div>
-      <div class="content">
-        <h1>hello world!!!!!</h1>
-        <button>wooooo clickdafdafda me or don't whatever</button>
-        <p>blablablablabla</p>
-      </div>
-    </div>
+
+      <figure class="signal-plate" aria-label="A wireframe globe with an orbiting signal">
+        <div class="plate-header microtype" aria-hidden="true">
+          <span class="plate-index">Fig. 01</span>
+          <span>Outgoing transmission</span>
+        </div>
+        <svg class="signal-art" aria-hidden="true" viewBox="0 0 560 450" fill="none">
+          <defs>
+            <radialGradient id="globe-shade" cx="36%" cy="28%" r="72%">
+              <stop stop-color="#a3577d" />
+              <stop offset="1" stop-color="#492238" />
+            </radialGradient>
+            <clipPath id="globe-edge">
+              <circle cx="280" cy="225" r="125" />
+            </clipPath>
+          </defs>
+
+          <g stroke="var(--accent)" stroke-opacity=".32">
+            <path d="M112 84h14m-7-7v14m322 268h14m-7-7v14M96 296h10m-5-5v10m319-193h10m-5-5v10" />
+            <circle cx="280" cy="225" r="161" stroke-dasharray="2 6" />
+            <path d="M280 56v15m0 308v15M111 225h15m308 0h15" />
+          </g>
+
+          <g transform="rotate(-21 280 225)">
+            <ellipse cx="280" cy="225" rx="193" ry="55" stroke="currentColor" stroke-opacity=".48" stroke-dasharray="3 5" />
+            <circle cx="280" cy="225" r="125" fill="url(#globe-shade)" />
+            <g clip-path="url(#globe-edge)" stroke="#f2b9d2" stroke-opacity=".69" stroke-width="1">
+              <ellipse cx="280" cy="225" rx="32" ry="125" />
+              <ellipse cx="280" cy="225" rx="65" ry="125" />
+              <ellipse cx="280" cy="225" rx="97" ry="125" />
+              <path d="M280 100v250M155 225h250" />
+              <path d="M160 193q120 18 240 0M172 162q108 24 216 0M195 133q85 22 170 0M160 257q120 18 240 0M172 288q108 24 216 0M195 317q85 22 170 0" />
+            </g>
+            <circle cx="280" cy="225" r="125" stroke="currentColor" stroke-width="1.3" />
+            <path d="M87 225a193 55 0 0 0 386 0" stroke="var(--signal)" stroke-width="1.65" />
+            <circle class="signal-beacon" cx="422" cy="262" r="5.5" fill="var(--signal)" />
+            <circle cx="422" cy="262" r="10.5" stroke="var(--signal)" stroke-opacity=".55" />
+          </g>
+
+          <path d="M423 78l2.6 7.4 7.4 2.6-7.4 2.6-2.6 7.4-2.6-7.4-7.4-2.6 7.4-2.6Z" fill="var(--signal)" />
+          <path d="M124 345l1.7 4.3 4.3 1.7-4.3 1.7-1.7 4.3-1.7-4.3-4.3-1.7 4.3-1.7Z" fill="currentColor" />
+          <circle cx="160" cy="96" r="1.7" fill="currentColor" />
+          <circle cx="410" cy="338" r="1.7" fill="currentColor" />
+          <circle cx="108" cy="169" r="1.5" fill="var(--accent)" />
+        </svg>
+        <div class="plate-footer microtype" aria-hidden="true">
+          <span>Origin: Earth</span>
+          <svg viewBox="0 0 39 18" width="39" height="18" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 9h7l3-4 4 8 5-12 5 16 4-8h9" />
+          </svg>
+        </div>
+      </figure>
+    </main>
+
+    <footer class="site-footer page-shell microtype">
+      <span><span class="footer-index">01</span> / Home</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
   </body>
 </html>
