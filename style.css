@@ -1,10 +1,11 @@
 :root {
-  color-scheme: light;
-  --paper: #f7f5ee;
-  --ink: #1a1c25;
-  --muted: #525462;
-  --rule: #d7d4c9;
-  --blue: #2944cf;
+  color-scheme: dark;
+  --background: #10131e;
+  --ink: #f1f2f8;
+  --muted: #b9c0d3;
+  --rule: #30364b;
+  --accent: #a7b7ff;
+  --accent-hover: #c5d0ff;
   --lime: #e0f980;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
@@ -19,7 +20,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
-  background: var(--paper);
+  background: var(--background);
   color: var(--ink);
   font-family: "Avenir Next", "Trebuchet MS", sans-serif;
 }
@@ -29,13 +30,13 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--blue);
+  outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
 
 ::selection {
   background: var(--lime);
-  color: var(--ink);
+  color: var(--background);
 }
 
 .page-shell {
@@ -79,13 +80,13 @@ a {
   aspect-ratio: 1;
   place-items: center;
   border-radius: 0.5rem;
-  background: var(--blue);
-  color: var(--paper);
+  background: #25366f;
+  color: var(--accent-hover);
 }
 
 .wordmark-dot,
 .footer-index {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .site-status {
@@ -100,8 +101,8 @@ a {
   width: 0.52rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #547629;
-  box-shadow: 0 0 0 3px #e3e9d6;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px #e0f98026;
   content: "";
 }
 
@@ -122,7 +123,7 @@ a {
   align-items: center;
   gap: 0.75rem;
   margin: 0 0 1.25rem;
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .eyebrow::before {
@@ -143,7 +144,7 @@ h1 {
 
 h1 em {
   display: block;
-  color: var(--blue);
+  color: var(--accent);
   font: italic 400 0.98em/1.02 Georgia, "Times New Roman", serif;
   letter-spacing: -0.083em;
 }
@@ -164,8 +165,8 @@ h1 em {
   min-height: 3.25rem;
   padding: 0.75rem 1rem 0.75rem 1.15rem;
   border-radius: 0.4rem;
-  background: var(--blue);
-  color: #fff;
+  background: var(--accent);
+  color: var(--background);
   cursor: pointer;
   font-weight: 700;
   list-style: none;
@@ -182,7 +183,7 @@ h1 em {
 
 .greeting summary:hover,
 .greeting[open] summary {
-  background: #1e32a5;
+  background: var(--accent-hover);
 }
 
 .greeting summary:hover svg {
@@ -196,7 +197,7 @@ h1 em {
 .greeting-reply {
   position: absolute;
   margin: 0.65rem 0 0;
-  color: var(--blue);
+  color: var(--accent);
   font-size: 0.95rem;
   line-height: 1.4;
 }
@@ -210,13 +211,13 @@ h1 em {
   margin: 0;
   overflow: hidden;
   padding: clamp(1rem, 2.2vw, 1.85rem);
-  border: 1px solid #1c2c90;
+  border: 1px solid #354777;
   border-radius: 0.8rem;
-  background-color: #233ab6;
+  background-color: #141d40;
   background-image:
     linear-gradient(#b9c7ff17 1px, transparent 1px),
     linear-gradient(90deg, #b9c7ff17 1px, transparent 1px),
-    radial-gradient(ellipse at 48% 42%, #3b55d7, #1e309f 80%);
+    radial-gradient(ellipse at 48% 42%, #293c78, #141d40 80%);
   background-position: center;
   background-size: 2rem 2rem, 2rem 2rem, 100% 100%;
   color: #e1e7ff;
@@ -276,7 +277,7 @@ h1 em {
 }
 
 .site-footer a:hover {
-  color: var(--blue);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
