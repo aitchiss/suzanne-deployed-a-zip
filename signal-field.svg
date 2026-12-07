@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" fill="none">
+  <defs>
+    <radialGradient id="globe-fill" cx="31%" cy="24%" r="76%">
+      <stop stop-color="#865239" />
+      <stop offset=".37" stop-color="#4a3224" />
+      <stop offset=".76" stop-color="#26241b" />
+      <stop offset="1" stop-color="#1b2018" />
+    </radialGradient>
+    <radialGradient id="globe-lines" cx="27%" cy="22%" r="80%">
+      <stop stop-color="#ffe1aa" />
+      <stop offset=".58" stop-color="#cb905b" />
+      <stop offset="1" stop-color="#966f49" stop-opacity=".47" />
+    </radialGradient>
+    <linearGradient id="orbital-line" x1="104" y1="328" x2="523" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d79760" stop-opacity=".35" />
+      <stop offset=".5" stop-color="#f9c889" />
+      <stop offset="1" stop-color="#d79760" stop-opacity=".53" />
+    </linearGradient>
+    <radialGradient id="light-field">
+      <stop stop-color="#ca8e58" stop-opacity=".2" />
+      <stop offset="1" stop-color="#ca8e58" stop-opacity="0" />
+    </radialGradient>
+    <clipPath id="globe-clip"><circle cx="320" cy="220" r="110" /></clipPath>
+    <pattern id="surface-texture" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".45" fill="#e9b47b" opacity=".32" />
+    </pattern>
+  </defs>
+
+  <ellipse cx="320" cy="220" rx="228" ry="207" fill="url(#light-field)" />
+  <g stroke="#abb496" stroke-opacity=".38">
+    <circle cx="320" cy="220" r="168" stroke-dasharray="1 6" stroke-linecap="round" />
+    <circle cx="320" cy="220" r="188" stroke-opacity=".18" />
+    <path d="M320 25v390M76 220h488" stroke-dasharray="3 6" />
+    <path d="M310 52h20m-10-10v20m-10 326h20m-10-10v20m-168-188v20m-10-10h20m326-10v20m-10-10h20" />
+    <path d="M88 112h12m-6-6v12m447 172h12m-6-6v12M495 69h10m-5-5v10M135 369h10m-5-5v10" />
+    <path d="M180 91l-19-20h-30m324 280 21 20h34" />
+  </g>
+
+  <ellipse cx="320" cy="220" rx="230" ry="74" transform="rotate(19 320 220)" stroke="#b5ba9d" stroke-opacity=".32" />
+  <ellipse cx="320" cy="220" rx="241" ry="78" transform="rotate(-24 320 220)" stroke="url(#orbital-line)" stroke-width="1.15" />
+  <ellipse cx="320" cy="220" rx="263" ry="97" transform="rotate(-24 320 220)" stroke="#c59e70" stroke-opacity=".36" stroke-dasharray="2 7" stroke-linecap="round" />
+  <ellipse cx="320" cy="220" rx="199" ry="68" transform="rotate(-64 320 220)" stroke="#c59e70" stroke-opacity=".34" />
+
+  <circle cx="320" cy="220" r="110" fill="url(#globe-fill)" />
+  <circle cx="320" cy="220" r="110" fill="url(#surface-texture)" />
+  <g clip-path="url(#globe-clip)" stroke="url(#globe-lines)" stroke-width=".8">
+    <g transform="rotate(-21 320 220)">
+      <ellipse cx="320" cy="220" rx="88" ry="110" />
+      <ellipse cx="320" cy="220" rx="58" ry="110" />
+      <ellipse cx="320" cy="220" rx="27" ry="110" />
+      <path d="M320 110v220M210 220c35 36 185 36 220 0M214 194c37 29 175 29 212 0M224 168c37 24 155 24 192 0M244 140c34 20 118 20 152 0M214 250c36 33 176 33 212 0M228 278c35 26 149 26 184 0M253 307c29 14 105 14 134 0" />
+    </g>
+  </g>
+  <circle cx="320" cy="220" r="110" stroke="url(#globe-lines)" stroke-width="1.4" />
+
+  <path d="M-241 0a241 78 0 0 0 482 0" transform="translate(320 220) rotate(-24)" stroke="url(#orbital-line)" stroke-width="1.35" vector-effect="non-scaling-stroke" />
+  <path d="M-230 0a230 74 0 0 0 448 23" transform="translate(320 220) rotate(19)" stroke="#d6b489" stroke-opacity=".29" />
+
+  <g fill="#f7bf7b">
+    <circle cx="482" cy="134" r="4.3" /><circle cx="482" cy="134" r="9" fill="none" stroke="#f7bf7b" stroke-opacity=".55" />
+    <circle cx="138" cy="311" r="3.7" /><circle cx="138" cy="311" r="8" fill="none" stroke="#f7bf7b" stroke-opacity=".55" />
+    <circle cx="376" cy="366" r="2.5" /><circle cx="184" cy="121" r="2" />
+  </g>
+  <g fill="#bbc3a9">
+    <circle cx="104" cy="210" r="1.5" /><circle cx="515" cy="276" r="2" /><circle cx="397" cy="74" r="1.5" />
+    <circle cx="222" cy="371" r="1.5" /><circle cx="445" cy="321" r="1.5" /><circle cx="246" cy="84" r="1.2" />
+  </g>
+</svg>

@@ -1,19 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
-    <title>Home</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111411" />
+    <meta name="description" content="A small corner of the internet. Every good project starts with a hello." />
+    <title>Hello, world.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;600;700&display=swap" />
     <link data-testid="hello" rel="stylesheet" type="text/css" href="style.css" />
   </head>
-  <body>
-    <div class="container">
-      <div class="header">
-        <h2>Home Page</h2>
-      </div>
-      <div class="content">
-        <h1>hello world!!!!!</h1>
-        <button>wooooo clickdafdafda me or don't whatever</button>
-        <p>blablablablabla</p>
-      </div>
-    </div>
+  <body id="top">
+    <header class="site-header shell">
+      <a class="wordmark" href="#top" aria-label="Hello World home">
+        <span class="wordmark-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 7l5 5-5 5m8 0h6" />
+          </svg>
+        </span>
+        hello<span class="wordmark-dot">.</span>world
+      </a>
+      <span class="site-status"><span class="status-dot" aria-hidden="true"></span> Signal online</span>
+    </header>
+
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">001 / The starting point</p>
+          <h1 id="hero-title">Hello,<br /><span>world.</span></h1>
+          <p class="intro">A small corner of the internet. Every good project starts with a hello.</p>
+          <div class="hero-actions">
+            <button class="signal-button" type="button" hidden>
+              Send a signal
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h13m-5-5 5 5-5 5" />
+              </svg>
+            </button>
+            <span class="signal-feedback" role="status"></span>
+          </div>
+        </div>
+
+        <figure class="signal-field">
+          <figcaption class="field-heading">
+            <span><span class="figure-index">Fig. 01</span><span class="caption-divider" aria-hidden="true">/</span>Signal field</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" /><path d="M12 2v5m0 10v5M2 12h5m10 0h5" />
+            </svg>
+          </figcaption>
+          <img class="field-art" src="signal-field.svg" width="640" height="440" alt="An amber wireframe globe surrounded by orbital tracks" />
+          <div class="field-footer">
+            <span class="field-status"><span class="status-dot" aria-hidden="true"></span><span id="field-status">Standby</span></span>
+            <span>Orbital study</span>
+          </div>
+        </figure>
+      </section>
+
+      <section class="first-message" aria-labelledby="message-title">
+        <div class="message-caption">
+          <span class="message-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 7l-5 5 5 5m8-10 5 5-5 5m-2-14-4 18" />
+            </svg>
+          </span>
+          <div>
+            <h2 id="message-title">The first message</h2>
+            <p>A classic first line of code.</p>
+          </div>
+        </div>
+        <code>console.log(<span>"Hello, world!"</span>);</code>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <span>A small web experiment.</span>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+
+    <script>
+      const signalButton = document.querySelector('.signal-button');
+      const signalFeedback = document.querySelector('.signal-feedback');
+      const signalField = document.querySelector('.signal-field');
+      const fieldStatus = document.querySelector('#field-status');
+      let signalCount = 0;
+
+      signalButton.hidden = false;
+      signalButton.addEventListener('click', () => {
+        signalCount += 1;
+        const signalNumber = String(signalCount).padStart(2, '0');
+        signalFeedback.textContent = `Signal ${signalNumber} received`;
+        fieldStatus.textContent = 'Signal received';
+        signalField.classList.add('signal-received');
+      });
+    </script>
   </body>
 </html>

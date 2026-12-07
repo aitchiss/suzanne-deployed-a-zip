@@ -1,4 +1,398 @@
+:root {
+  color-scheme: dark;
+  --background: #111411;
+  --surface: #171b16;
+  --line: #32382d;
+  --text: #f3f1e9;
+  --muted: #aeb2a3;
+  --amber: #f4bb73;
+  --green: #b8ca97;
+  --sans: 'Sora', 'Avenir Next', sans-serif;
+  --mono: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
-  color: blue;
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 12%, #20251b 0%, transparent 54%), var(--background);
+  color: var(--text);
+  font: 400 1rem/1.65 var(--sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible, a:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 5px;
+}
+
+.shell {
+  width: min(100% - 7rem, 77rem);
+  margin-inline: auto;
+}
+
+.site-header {
   display: flex;
+  min-height: 5.25rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+}
+
+.wordmark-icon, .message-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  color: var(--amber);
+  background: #2a251b;
+  border: 1px solid #51412b;
+  border-radius: 0.5rem;
+}
+
+.wordmark-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-inline-end: 0.7rem;
+}
+
+.wordmark-icon svg, .message-icon svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.wordmark-dot, .figure-index {
+  color: var(--amber);
+}
+
+.site-status, .eyebrow, .field-heading, .field-footer, .signal-feedback, .site-footer {
+  font: 500 0.72rem/1.4 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.site-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.52rem;
+  padding: 0.46rem 0.72rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 0.4rem;
+  height: 0.4rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  align-items: center;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(3.5rem, 5vw, 4.5rem);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin: 0 0 1.75rem;
+  color: var(--amber);
+}
+
+.eyebrow::before {
+  width: 1.65rem;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(4.2rem, 8.6vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+.hero h1 span {
+  color: var(--amber);
+}
+
+.intro {
+  max-width: 29ch;
+  margin: 1.65rem 0 0;
+  color: var(--muted);
+  font-size: clamp(0.98rem, 1.35vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.hero-actions:has(.signal-button:not([hidden])) {
+  margin-top: 1.8rem;
+}
+
+.signal-button:not([hidden]) {
+  display: inline-flex;
+  min-height: 3.15rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.35rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  background: var(--amber);
+  color: #20180e;
+  font: 600 0.85rem/1.25 var(--sans);
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.signal-button svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: transform 180ms ease;
+}
+
+.signal-button:hover {
+  background: #ffce91;
+}
+
+.signal-button:hover svg {
+  transform: translateX(0.18rem);
+}
+
+.signal-button:active {
+  transform: translateY(1px);
+}
+
+.signal-feedback {
+  color: var(--green);
+}
+
+.signal-field {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  min-height: clamp(24rem, 35vw, 32rem);
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid #3d4437;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at center, #2a2a1e, transparent 69%), #181c16;
+  box-shadow: 0 1.25rem 3rem #0b0d0a55;
+}
+
+.signal-field::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(#a9b69715 1px, transparent 1px), linear-gradient(90deg, #a9b69715 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  background-position: center;
+  mask-image: radial-gradient(ellipse at center, #000 38%, transparent 92%);
+  content: '';
+}
+
+.field-heading, .field-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.2rem 1.35rem;
+  color: var(--muted);
+}
+
+.field-heading svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.caption-divider {
+  margin-inline: 0.65rem;
+  color: #818977;
+}
+
+.field-art {
+  display: block;
+  align-self: center;
+  width: 100%;
+  height: auto;
+  margin-block: -1.5rem;
+}
+
+.field-footer {
+  padding-top: 0.8rem;
+}
+
+.field-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.field-status .status-dot {
+  border: 1px solid currentColor;
+  background: transparent;
+}
+
+.signal-received .field-status {
+  color: var(--green);
+}
+
+.signal-received .field-status .status-dot {
+  background: currentColor;
+}
+
+.first-message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: var(--surface);
+}
+
+.message-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.message-icon {
+  width: 2.65rem;
+  height: 2.65rem;
+}
+
+.message-caption h2, .message-caption p {
+  margin: 0;
+}
+
+.message-caption h2 {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.message-caption p {
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+
+.first-message code {
+  max-width: 100%;
+  padding: 0.52rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  background: var(--background);
+  color: var(--muted);
+  font: 400 0.78rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.first-message code span {
+  color: var(--amber);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-top: 2.5rem;
+  padding-block: 1.35rem 1.65rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.site-footer a:hover {
+  color: var(--amber);
+}
+
+.site-footer a span {
+  margin-inline-start: 0.25rem;
+  color: var(--amber);
+}
+
+@media (max-width: 58rem) {
+  .shell {
+    width: calc(100% - 4rem);
+  }
+
+  .signal-field {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 48rem) {
+  .shell {
+    width: calc(100% - 2.5rem);
+  }
+
+  .site-header {
+    min-height: 4.3rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-block: 3.25rem 2.25rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(4rem, 13vw, 6.1rem);
+  }
+
+  .eyebrow {
+    margin-bottom: 1.25rem;
+  }
+
+  .intro {
+    margin-top: 1.25rem;
+  }
+
+  .field-heading, .field-footer {
+    padding-inline: 0.9rem;
+  }
+
+  .first-message {
+    padding-inline: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-button, .signal-button svg {
+    transition: none;
+  }
 }
