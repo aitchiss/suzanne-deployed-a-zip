@@ -1,19 +1,74 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;family=Outfit:wght@400;600;900&amp;display=swap" />
     <link data-testid="hello" rel="stylesheet" type="text/css" href="style.css" />
   </head>
   <body>
-    <div class="container">
-      <div class="header">
-        <h2>Home Page</h2>
-      </div>
-      <div class="content">
-        <h1>hello world!!!!!</h1>
-        <button>wooooo clickdafdafda me or don't whatever</button>
-        <p>blablablablabla</p>
-      </div>
+    <div class="page">
+      <header class="masthead">
+        <a class="home-link" href="./" aria-current="page">
+          <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+            <rect width="32" height="32" fill="var(--blue)" />
+            <path d="M16 5v22M5 16h22M8.2 8.2l15.6 15.6m0-15.6L8.2 23.8" stroke="var(--paper)" stroke-width="1.75" />
+          </svg>
+          Home page
+        </a>
+        <span class="masthead-status"><span aria-hidden="true"></span> Open for hellos</span>
+      </header>
+
+      <main class="hero">
+        <div class="intro">
+          <p class="eyebrow">01 / A postcard from the web</p>
+          <h1>hello<br /> world<span>!</span></h1>
+          <p class="intro-copy">A little corner of the internet.<br /> Glad you stopped by.</p>
+          <details class="greeting">
+            <summary>
+              Say hello
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+                <path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </summary>
+            <p>Hello right back! Thanks for visiting.</p>
+          </details>
+        </div>
+
+        <figure class="signal">
+          <div class="signal-label" aria-hidden="true"><span>Fig. 01</span><span>Incoming signal</span></div>
+          <svg class="signal-illustration" viewBox="0 0 540 510" role="img" aria-labelledby="signal-title">
+            <title id="signal-title">A smiling blue planet with two small moons in orbit</title>
+            <path d="M52 255h436M270 52v406" fill="none" stroke="currentColor" stroke-opacity=".32" stroke-dasharray="3 5" />
+            <circle cx="270" cy="255" r="192" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="2 6" />
+            <g transform="rotate(-25 270 255)" fill="none" stroke="currentColor" stroke-width="1.5">
+              <ellipse cx="270" cy="255" rx="222" ry="101" />
+              <circle cx="70" cy="299" r="10" fill="var(--paper)" />
+              <circle cx="453" cy="199" r="6" fill="currentColor" />
+            </g>
+            <g class="signal-face">
+              <circle cx="270" cy="255" r="141" fill="var(--blue)" stroke="currentColor" stroke-width="2" />
+              <circle cx="270" cy="255" r="129" fill="none" stroke="var(--paper)" stroke-opacity=".25" />
+              <g transform="rotate(-13 270 255)">
+                <ellipse cx="228" cy="230" rx="11" ry="25" fill="var(--paper)" />
+                <ellipse cx="312" cy="230" rx="11" ry="25" fill="var(--paper)" />
+                <path d="M217 279c13 20 30 30 53 30s40-10 53-30" fill="none" stroke="var(--paper)" stroke-width="10" stroke-linecap="round" />
+              </g>
+            </g>
+            <path d="M432 97q2 15 17 17-15 2-17 17-2-15-17-17 15-2 17-17ZM122 364q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11Z" fill="currentColor" />
+            <path d="M55 129v16m-8-8h16m416 208v16m-8-8h16" fill="none" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <figcaption class="signal-caption"><span aria-hidden="true"></span> A friendly signal</figcaption>
+        </figure>
+      </main>
+
+      <footer class="page-footer">
+        <span>Hello World / 001</span>
+        <span>End of transmission</span>
+      </footer>
     </div>
   </body>
 </html>
