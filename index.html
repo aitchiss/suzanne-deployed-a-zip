@@ -11,7 +11,7 @@
   </head>
   <body>
     <div class="page">
-      <header class="masthead">
+      <header class="masthead" id="top" tabindex="-1">
         <a class="home-link" href="./" aria-current="page">
           <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
             <rect width="32" height="32" fill="var(--blue)" />
@@ -66,8 +66,23 @@
       </main>
 
       <footer class="page-footer">
-        <span>Hello World / 001</span>
-        <span>End of transmission</span>
+        <div class="footer-departure">
+          <div>
+            <p class="footer-kicker">02 / Signing off</p>
+            <h2>See you around<span>.</span></h2>
+            <p class="footer-copy">Safe travels across the web.</p>
+          </div>
+          <a class="back-to-top" href="#top">
+            Back to top
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true">
+              <path d="M12 20V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <div class="footer-meta">
+          <span>Hello World / 001</span>
+          <span>End of transmission</span>
+        </div>
       </footer>
     </div>
   </body>
