@@ -2,3 +2,60 @@ body {
   color: blue;
   display: flex;
 }
+
+.joke-page {
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: clamp(1rem, 5vw, 4rem);
+  align-items: center;
+  justify-content: center;
+  background: #eeeefa radial-gradient(#c4c4e3 1px, transparent 1px) 0 0 / 16px 16px;
+  color: #232350;
+  font-family: Georgia, serif;
+}
+
+.joke-card {
+  box-sizing: border-box;
+  width: min(100%, 38rem);
+  padding: clamp(1.25rem, 5vw, 3.5rem);
+  border: 2px solid #36369b;
+  background: #fffcf2;
+  box-shadow: 6px 6px #36369b;
+}
+
+.joke-card a,
+.joke-card summary {
+  color: #36369b;
+  text-underline-offset: 0.2em;
+}
+
+.joke-label {
+  margin: 2.25rem 0 0.5rem;
+  font: bold 0.8rem monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.joke-card h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  line-height: 1.08;
+}
+
+.joke-card details {
+  padding-top: 1rem;
+  border-top: 1px solid #c4c4e3;
+}
+
+.joke-card summary {
+  cursor: pointer;
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.joke-card details p {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
